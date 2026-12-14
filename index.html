@@ -3,19 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="เว็บไซต์ส่วนตัวของฉัน สร้างด้วย HTML, CSS และ JavaScript">
-  <title>เว็บไซต์ของฉัน</title>
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="ค้นหาร้านอาหารอีสาน ส้มตำ ไก่ย่าง ลาบ และแจ่วฮ้อน ในอำเภอเมืองขอนแก่น">
+  <title>กินแซ่บเมืองขอนแก่น | รวมร้านอีสานบ้านเฮา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="card">
-    <span class="eyebrow">ยินดีต้อนรับ</span>
-    <h1>นี่คือเว็บไซต์ของฉัน<span class="sparkle" aria-hidden="true"> ✦</span></h1>
-    <p class="intro">พื้นที่เล็ก ๆ สำหรับไอเดีย เรื่องราว และสิ่งที่ฉันกำลังสร้าง</p>
-    <button id="hello-button" type="button">ส่งคำทักทาย</button>
-    <p id="message" class="message" aria-live="polite"></p>
-    <footer>สร้างด้วย HTML · CSS · JavaScript <span id="year"></span></footer>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="กินแซ่บเมืองขอนแก่น หน้าแรก">
+      <span class="brand-mark" aria-hidden="true">ข</span>
+      <span>กินแซ่บ<span class="brand-light">เมืองขอนแก่น</span></span>
+    </a>
+    <a class="top-link" href="#restaurants">เลือกร้าน <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-pattern" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> รวมของแซ่บ อำเภอเมืองขอนแก่น</p>
+        <h1 id="hero-title">มื้อนี้กินหยังดี?<br><span>แซ่บคือเก่า</span></h1>
+        <p class="hero-copy">ปักหมุดร้านอีสานบ้านเฮา เลือกเมนูที่มัก แล้วตามไปแซ่บกันโลด</p>
+        <a class="hero-button" href="#restaurants">เลือกร้านใกล้ฉัน <span aria-hidden="true">↘</span></a>
+        <div class="hero-stamp" aria-hidden="true"><span>แซ่บ</span><small>หลายเด้อ!</small></div>
+      </div>
+      <div class="hero-bottom" aria-hidden="true"><span>ข้าวเหนียว</span><span>·</span><span>ปลาร้านัว</span><span>·</span><span>พริกคั่วหอม</span></div>
+    </section>
+
+    <section class="listing section-wrap" id="restaurants" aria-labelledby="listing-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">LOCAL ISAN EATS · KHON KAEN</p>
+          <h2 id="listing-title">มื้อนี้แวะร้านไหนดี</h2>
+          <p class="section-copy">ร้านแซ่บ ๆ คัดตามเมนูและย่านในอำเภอเมือง</p>
+        </div>
+        <span class="heading-decoration" aria-hidden="true">✳</span>
+      </div>
+
+      <div class="search-box">
+        <label class="search-label" for="search-input">ค้นหาร้านหรือเมนู</label>
+        <div class="search-controls">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="ลองค้นหา ‘ส้มตำ’ หรือ ‘กังสดาล’" autocomplete="off">
+            <kbd>/</kbd>
+          </div>
+          <label class="zone-filter-label" for="zone-filter">เลือกย่าน</label>
+          <select id="zone-filter" aria-label="กรองร้านตามย่าน">
+            <option value="all">ทุกย่าน</option>
+            <option value="central">ในเมือง · ถนนศรีจันทร์</option>
+            <option value="kangsadan">กังสดาล · หลัง มข.</option>
+            <option value="bueng">บึงแก่นนคร</option>
+            <option value="mittraphap">ถนนมิตรภาพ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-row" role="group" aria-label="กรองตามหมวดอาหาร" id="category-filters">
+        <button class="category-button is-active" type="button" data-category="all" aria-pressed="true">ทั้งหมด <span>06</span></button>
+        <button class="category-button" type="button" data-category="somtam" aria-pressed="false">ส้มตำ · ไก่ย่าง</button>
+        <button class="category-button" type="button" data-category="hotpot" aria-pressed="false">จิ้มจุ่ม · แจ่วฮ้อน</button>
+        <button class="category-button" type="button" data-category="traditional" aria-pressed="false">อีสานพื้นบ้าน</button>
+      </div>
+
+      <div class="results-line">
+        <p id="results-count" aria-live="polite">กำลังโหลดร้านแซ่บ ๆ...</p>
+        <span><span class="live-dot"></span> ย่านอำเภอเมืองขอนแก่น</span>
+      </div>
+      <div class="restaurant-grid" id="restaurant-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span aria-hidden="true">🥢</span>
+        <h3>ยังบ่พ้อร้านที่ตามหา</h3>
+        <p>ลองเปลี่ยนคำค้นหรือเลือกดูทุกย่านเด้อ</p>
+        <button id="reset-filters" type="button">ล้างตัวกรอง</button>
+      </div>
+
+      <p class="data-note"><span aria-hidden="true">✳</span> รายการนี้ใช้เป็นจุดเริ่มต้นค้นหาร้านและย่านใน Google Maps โปรดตรวจสอบชื่อสาขา เวลาเปิด และพิกัดก่อนเดินทาง</p>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">ข</span><span>กินแซ่บ<span class="brand-light">เมืองขอนแก่น</span></span></a>
+    <p>กินของมัก แล้วแบ่งปันความแซ่บให้กันเด้อ</p>
+    <span class="footer-ornament" aria-hidden="true">◆ · ◆ · ◆</span>
+  </footer>
 </body>
 </html>
